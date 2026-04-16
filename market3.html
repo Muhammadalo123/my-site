@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Noutbuk Sotuvchisi - Video Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 900px;
+            background: #000;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .video-header {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .ai-badge {
+            background: #00d4ff;
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ff4444;
+            font-weight: bold;
+        }
+
+        .live-dot {
+            width: 10px;
+            height: 10px;
+            background: #ff4444;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .video-content {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .presenter-area {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            padding: 40px;
+            width: 100%;
+        }
+
+        .ai-avatar {
+            width: 250px;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .avatar-face {
+            width: 120px;
+            height: 120px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            margin-bottom: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+
+        .avatar-name {
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .avatar-role {
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+        }
+
+        .speaking-indicator {
+            position: absolute;
+            bottom: 20px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .sound-bar {
+            width: 6px;
+            height: 20px;
+            background: #00ff88;
+            border-radius: 3px;
+            animation: sound 0.5s ease-in-out infinite alternate;
+        }
+
+        .sound-bar:nth-child(2) { animation-delay: 0.1s; }
+        .sound-bar:nth-child(3) { animation-delay: 0.2s; }
+        .sound-bar:nth-child(4) { animation-delay: 0.3s; }
+
+        @keyframes sound {
+            0% { height: 10px; }
+            100% { height: 30px; }
+        }
+
+        .presentation-content {
+            flex: 1;
+            color: white;
+        }
+
+        .slide-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #00d4ff;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .slide-text {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 16px;
+            opacity: 0;
+            animation: fadeInLeft 0.5s forwards;
+        }
+
+        .features-list li:nth-child(1) { animation-delay: 0.2s; }
+        .features-list li:nth-child(2) { animation-delay: 0.4s; }
+        .features-list li:nth-child(3) { animation-delay: 0.6s; }
+        .features-list li:nth-child(4) { animation-delay: 0.8s; }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .features-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .laptop-showcase {
+            position: absolute;
+            right: -50px;
+            top: 50%;
+            transform: translateY(-50%) rotate(-15deg);
+            font-size: 150px;
+            opacity: 0.1;
+            animation: floatLaptop 4s ease-in-out infinite;
+        }
+
+        @keyframes floatLaptop {
+            0%, 100% { transform: translateY(-50%) rotate(-15deg) translateX(0); }
+            50% { transform: translateY(-50%) rotate(-15deg) translateX(20px); }
+        }
+
+        .subtitles {
+            background: rgba(0,0,0,0.8);
+            padding: 20px;
+            text-align: center;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .subtitle-text {
+            color: white;
+            font-size: 18px;
+            line-height: 1.5;
+            max-width: 800px;
+        }
+
+        .highlight {
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        .controls {
+            background: #1a1a2e;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .control-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            background: #00d4ff;
+            transition: width 0.3s;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 20px;
+            background: #00d4ff;
+            margin-left: 5px;
+            animation: blink 1s infinite;
+        }
+
+        @media (max-width: 768px) {
+            .presenter-area {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .ai-avatar {
+                width: 150px;
+                height: 200px;
+            }
+            
+            .slide-title {
+                font-size: 20px;
+            }
+            
+            .slide-text {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="video-container">
+        <div class="video-header">
+            <div class="ai-badge">🤖 AI PRESENTATION</div>
+            <div class="live-indicator">
+                <div class="live-dot"></div>
+                <span>LIVE</span>
+            </div>
+            <span style="color: white; margin-left: auto;">Noutbuk Sotuvchisi - SmartTech AI</span>
+        </div>
+
+        <div class="video-content">
+            <div class="laptop-showcase">💻</div>
+            
+            <div class="presenter-area">
+                <div class="ai-avatar">
+                    <div class="avatar-face">👨‍💼</div>
+                    <div class="avatar-name">Azizbek</div>
+                    <div class="avatar-role">Noutbuk Mutaxassisi</div>
+                    <div class="speaking-indicator">
+                        <div class="sound-bar"></div>
+                        <div class="sound-bar"></div>
+                        <div class="sound-bar"></div>
+                        <div class="sound-bar"></div>
+                    </div>
+                </div>
+
+                <div class="presentation-content" id="presentation">
+                    <div class="slide-title" id="slideTitle">Assalomu alaykum!</div>
+                    <div class="slide-text" id="slideText">
+                        Men sizning AI yordamchingizman. Bugun sizga eng zamonaviy noutbuklar haqida gapirib beraman.
+                    </div>
+                    <ul class="features-list" id="featuresList" style="display: none;">
+                        <li>Tez ishlash uchun Intel Core i7 protsessor</li>
+                        <li>16GB DDR4 operativ xotira</li>
+                        <li>512GB SSD disk - tez yuklash</li>
+                        <li>15.6" Full HD IPS displey</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+        </div>
+
+        <div class="subtitles">
+            <div class="subtitle-text" id="subtitle">
+                <span id="typedText"></span><span class="typing-cursor"></span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn" id="prevBtn" onclick="prevSlide()">⏮ Oldingi</button>
+            <button class="control-btn" id="playBtn" onclick="togglePlay()">▶ Boshlash</button>
+            <button class="control-btn" id="nextBtn" onclick="nextSlide()">Keyingi ⏭</button>
+        </div>
+    </div>
+
+    <script>
+        const slides = [
+            {
+                title: "Assalomu alaykum! 👋",
+                text: "Men sizning AI yordamchingizman. Bugun sizga eng zamonaviy noutbuklar haqida gapirib beraman.",
+                subtitle: "Assalomu alaykum! Men sizning AI yordamchingizman. Bugun sizga eng zamonaviy noutbuklar haqida to'liq ma'lumot beraman.",
+                features: false
+            },
+            {
+                title: "Nima uchun yangi noutbuk? 🤔",
+                text: "Eski kompyuteringiz sekin ishlaydimi? Dasturlar uzoq vaqt yuklanadimi? Unda yangi noutbuk sizga zarur!",
+                subtitle: "Eski kompyuteringiz sekin ishlaydimi? Dasturlar uzoq vaqt yuklanadimi? Unda yangi noutbuk sizga zarur!",
+                features: false
+            },
+            {
+                title: "Asus VivoBook 15 💻",
+                text: "Eng yaxshi tanlov - Asus VivoBook 15! Bu noutbuk quyidagi ajoyib xususiyatlarga ega:",
+                subtitle: "Eng yaxshi tanlov - Asus VivoBook 15! Kuchli protsessor, tezkor xotira va ajoyib displey.",
+                features: true
+            },
+            {
+                title: "Tezlik va Quvvat ⚡",
+                text: "Intel Core i7 protsessor bilan bir vaqtning o'zida 20 ta dasturni ochishingiz mumkin. Hech qanday sekinlik yo'q!",
+                subtitle: "Intel Core i7 protsessor bilan bir vaqtning o'zida 20 ta dasturni ochishingiz mumkin. Hech qanday sekinlik yo'q!",
+                features: false
+            },
+            {
+                title: "Batareya va Portativlik 🔋",
+                text: "12 soatlik batareya! Butun kun ishlashingiz mumkin - zaryatka qilishdan qattiy nazar.",
+                subtitle: "12 soatlik batareya! Butun kun ishlashingiz mumkin - zaryatka qilishdan qattiy nazar.",
+                features: false
+            },
+            {
+                title: "Narx va Chegirma 💰",
+                text: "Asl narxi $1000, lekin bugun siz uchun maxsus chegirma - atigi $799!",
+                subtitle: "Asl narxi 1000 dollar, lekin bugun siz uchun maxsus chegirma - atigi 799 dollar!",
+                features: false
+            },
+            {
+                title: "Xarid qilish vaqti! 🛒",
+                text: "O'ylab ko'rishga hojat yo'q! Bu taklif faqat 24 soat davomida. Hoziroq buyurtma bering!",
+                subtitle: "O'ylab ko'rishga hojat yo'q! Bu taklif faqat 24 soat davomida. Hoziroq buyurtma bering!",
+                features: false
+            }
+        ];
+
+        let currentSlide = 0;
+        let isPlaying = false;
+        let typingInterval;
+        let autoPlayInterval;
+
+        function typeText(text, elementId, speed = 50) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = '';
+            let i = 0;
+            
+            clearInterval(typingInterval);
+            
+            typingInterval = setInterval(() => {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typingInterval);
+                }
+            }, speed);
+        }
+
+        function showSlide(index) {
+            if (index < 0 || index >= slides.length) return;
+            
+            currentSlide = index;
+            const slide = slides[index];
+            
+            document.getElementById('slideTitle').textContent = slide.title;
+            document.getElementById('slideText').textContent = slide.text;
+            
+            const featuresList = document.getElementById('featuresList');
+            if (slide.features) {
+                featuresList.style.display = 'block';
+            } else {
+                featuresList.style.display = 'none';
+            }
+            
+            typeText(slide.subtitle, 'typedText');
+            
+            // Update progress bar
+            const progress = ((index + 1) / slides.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            // Update buttons
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === slides.length - 1;
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                showSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        function togglePlay() {
+            const btn = document.getElementById('playBtn');
+            
+            if (isPlaying) {
+                isPlaying = false;
+                btn.innerHTML = '▶ Boshlash';
+                clearInterval(autoPlayInterval);
+            } else {
+                isPlaying = true;
+                btn.innerHTML = '⏸ To\'xtatish';
+                
+                autoPlayInterval = setInterval(() => {
+                    if (currentSlide < slides.length - 1) {
+                        nextSlide();
+                    } else {
+                        togglePlay();
+                    }
+                }, 6000);
+            }
+        }
+
+        // Initialize
+        showSlide(0);
+
+        // Keyboard controls
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === ' ') {
+                e.preventDefault();
+                togglePlay();
+            }
+        });
+    </script>
+</body>
+</html>'''
+

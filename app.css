@@ -1,0 +1,92 @@
+:root {
+    --main-color: #7000ff; /* Uzum uslubida binafsha */
+    --gold: #ffd700;
+    --light-grey: #f4f4f4;
+}
+
+body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #fff; }
+
+header {
+    background: #fff; padding: 15px 5%; display: flex; 
+    align-items: center; border-bottom: 1px solid #ddd; position: sticky; top: 0; z-index: 100;
+}
+
+.logo { font-size: 24px; font-weight: bold; color: var(--main-color); margin-right: 20px; }
+
+.search-bar { flex-grow: 1; display: flex; }
+.search-bar input { 
+    width: 80%; padding: 10px; border: 1px solid #ddd; border-radius: 5px 0 0 5px; outline: none;
+}
+.search-bar button { 
+    padding: 10px 20px; background: var(--main-color); color: white; border: none; border-radius: 0 5px 5px 0; cursor: pointer;
+}
+
+.nav-icons { margin-left: 20px; display: flex; gap: 20px; }
+
+.container { padding: 20px 5%; }
+
+.product-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;
+}
+
+.card {
+    border: 1px solid #eee; padding: 10px; border-radius: 8px; transition: 0.3s; cursor: pointer;
+}
+.card:hover { shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.card img { width: 100%; border-radius: 5px; }
+.price { font-weight: bold; color: #000; font-size: 18px; }:root {
+    --main-color: #7000ff;
+    --bg-color: #f6f6f7;
+}
+
+body { font-family: 'Arial', sans-serif; margin: 0; background: var(--bg-color); }
+
+/* Header */
+header {
+    background: #fff; padding: 10px 5%; display: flex; 
+    align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000;
+}
+
+.search-bar { flex-grow: 1; margin: 0 20px; display: flex; }
+.search-bar input { 
+    width: 100%; padding: 12px; border: 2px solid var(--main-color); 
+    border-radius: 8px 0 0 8px; outline: none;
+}
+.search-bar button { 
+    padding: 10px 20px; background: var(--main-color); color: white; 
+    border: none; border-radius: 0 8px 8px 0; cursor: pointer;
+}
+
+/* Navigatsiya */
+nav { background: #fff; padding: 10px 5%; display: flex; gap: 20px; border-bottom: 1px solid #ddd; }
+nav a { text-decoration: none; color: #333; font-weight: 500; cursor: pointer; }
+nav a:hover { color: var(--main-color); }
+
+/* Mahsulotlar */
+.container { padding: 20px 5%; }
+.product-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;
+}
+
+.card {
+    background: #fff; padding: 15px; border-radius: 12px; 
+    transition: 0.3s; position: relative; display: flex; flex-direction: column;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+.card img { width: 100%; height: 200px; object-fit: contain; }
+.card h4 { margin: 10px 0; font-size: 16px; height: 40px; overflow: hidden; }
+.price { font-bold: 700; color: #000; font-size: 18px; margin-bottom: 10px; }
+
+.add-btn {
+    background: none; border: 1px solid #ddd; padding: 8px; 
+    border-radius: 50%; cursor: pointer; font-size: 20px;
+    align-self: flex-end; transition: 0.2s;
+}
+.add-btn:hover { background: var(--main-color); color: white; }
+
+/* Sahifalar boshqaruvi */
+.page { display: none; }
+.active-page { display: block; }
+
+.cart-item { background: #fff; margin-bottom: 10px; padding: 15px; border-radius: 8px; display: flex; justify-content: space-between; }
